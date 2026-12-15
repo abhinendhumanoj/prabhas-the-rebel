@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-editorial: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0B0A09;
+  --color-slate-coal: #141210;
+  --color-basalt: #1C1916;
+  --color-iron: #2C2621;
+  --color-parchment: #F2ECE1;
+  --color-ash: #A2998C;
+  --color-ash-dim: #736B62;
+  --color-ember: #C97B43;
+  --color-ember-bright: #E2945B;
+  --color-crimson: #8E2920;
+}
+
+@layer base {
+  html {
+    background-color: #0B0A09;
+    color: #F2ECE1;
+    font-family: var(--font-sans);
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B0A09;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2C2621;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C97B43;
+  }
+}
+
+@keyframes emberDrift {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-110px) translateX(18px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.ember-particle {
+  animation: emberDrift linear infinite;
+}
+
+/* Subtle film grain overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(242, 236, 225, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
